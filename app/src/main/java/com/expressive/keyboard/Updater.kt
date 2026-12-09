@@ -130,7 +130,7 @@ object Updater {
     }
 
     private fun readRelease(release: JSONObject): UpdateInfo? {
-        val tag = release.optString("tag_name").takeIf { Regex("^v?\d+(\.\d+)*(?:-[A-Za-z0-9.-]+)?$").matches(it) } ?: return null
+        val tag = release.optString("tag_name").takeIf { Regex("^v?\\d+(\\.\\d+)*(?:-[A-Za-z0-9.-]+)?$").matches(it) } ?: return null
         val assets = release.optJSONArray("assets") ?: return null
         var best: JSONObject? = null
         for (i in 0 until assets.length()) {
